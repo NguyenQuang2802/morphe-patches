@@ -1,3 +1,10 @@
+## [1.20.0-dev.4](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.3...v1.20.0-dev.4) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** support MERGE/SIDE_UNSPECIFIED/STRAIGHT in Turn Preview V2 and stabilize approach bearing ([bc4f00a](https://github.com/ShindouAris/morphe-patches/commit/bc4f00ac57ca36f3c2bffc1b21650742528fb290))
+* **maps:** merge Turn Preview maneuver and bearing fixes from PR [#13](https://github.com/ShindouAris/morphe-patches/issues/13) ([718aa66](https://github.com/ShindouAris/morphe-patches/commit/718aa6617c010e837bcb9d9daf600d4b3e66c327))
+
 ## [1.20.0-dev.3](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.2...v1.20.0-dev.3) (2026-12-27)
 
 ### ✨ New Features
