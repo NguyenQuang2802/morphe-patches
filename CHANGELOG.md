@@ -1,3 +1,13 @@
+## [1.20.0-dev.2](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.1...v1.20.0-dev.2) (2026-12-27)
+
+### ✨ New Features
+
+* support Morphe microG-RE 8.0.0 in Maps, Waze and WYN ([f9a62c3](https://github.com/ShindouAris/morphe-patches/commit/f9a62c36cdd246b08af11985981dadd070688976))
+
+### 🐛 Bug Fixes
+
+* **maps:** prevent crash when requesting Waze Mod access from the phone overlay ([24059e1](https://github.com/ShindouAris/morphe-patches/commit/24059e165cff7eed053e1ae2ba28840d8571eb49))
+
 ## [1.20.0-dev.1](https://github.com/ShindouAris/morphe-patches/compare/v1.19.0...v1.20.0-dev.1) (2026-12-27)
 
 ### ✨ New Features
