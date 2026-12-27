@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T06:50:00",
-  "description": "## [1.20.0-dev.3](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.2...v1.20.0-dev.3) (2026-12-27)\n\n### ✨ New Features\n\n* **waze:** merge familiar and headless alert audio from PR [#10](https://github.com/ShindouAris/morphe-patches/issues/10) ([48557a6](https://github.com/ShindouAris/morphe-patches/commit/48557a67acff15ca58ec28d967587cc4734b6d3f))\n* **waze:** restore audio for familiar permanent hazards ([e5544df](https://github.com/ShindouAris/morphe-patches/commit/e5544df54f9f48cbd054572288f48754c4047450))\n\n### 🐛 Bug Fixes\n\n* **waze:** trigger native alert audio in headless background mode ([cae2377](https://github.com/ShindouAris/morphe-patches/commit/cae23778faa940b3028417ce07272bb0b79ebdbb))",
-  "download_url": "https://github.com/ShindouAris/morphe-patches/releases/download/v1.20.0-dev.3/patches-1.20.0-dev.3.mpp",
+  "created_at": "2026-12-27T07:01:27",
+  "description": "## [1.20.0-dev.4](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.3...v1.20.0-dev.4) (2026-12-27)\n\n### 🐛 Bug Fixes\n\n* **Google Maps:** support MERGE/SIDE_UNSPECIFIED/STRAIGHT in Turn Preview V2 and stabilize approach bearing ([bc4f00a](https://github.com/ShindouAris/morphe-patches/commit/bc4f00ac57ca36f3c2bffc1b21650742528fb290))\n* **maps:** merge Turn Preview maneuver and bearing fixes from PR [#13](https://github.com/ShindouAris/morphe-patches/issues/13) ([718aa66](https://github.com/ShindouAris/morphe-patches/commit/718aa6617c010e837bcb9d9daf600d4b3e66c327))",
+  "download_url": "https://github.com/ShindouAris/morphe-patches/releases/download/v1.20.0-dev.4/patches-1.20.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.20.0-dev.3"
+  "version": "1.20.0-dev.4"
 }
