@@ -452,7 +452,7 @@ public final class Shapes {
     public static String locationPackage(String pkg, String action) {
         // MicroG-RE answers the location service under its own name (MicroG.locationAction).
         if (action == null || !(action.startsWith("com.google.android.location.")
-                || action.startsWith("app.revanced.android.location."))) return pkg;
+                || action.startsWith(MicroG.LOCATION_PREFIX))) return pkg;
         if (!playLocation()) return "org.ungoogled.no.play.location";
         if (!locationService(action)) return pkg;
         return SOURCE_MICROG.equals(sourceInUse()) ? MicroG.PACKAGE : PLAY_SERVICES;

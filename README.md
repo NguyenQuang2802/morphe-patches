@@ -33,6 +33,11 @@ In Maps, open **Customization** and select **WYN** under **Alert source** after 
 with **WYN Share Alerts**. Open **Manage alert access** and grant permission in WYN. The overlay uses
 WYN's driving data while its floating window or Android Auto screen is supplying it.
 
+The microG-RE patches for Maps, Waze and WYN target
+[microG-RE 8.0.0](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0)
+(`app.morphe.android.gms`). Repatch each app to switch it to the new service.
+You can keep 7.x installed alongside 8.0.0 for apps that still use `app.revanced.android.gms`.
+
 For WYN's Google services, use **Add microG-RE support for WYN** with official
 [MicroG-RE](https://github.com/MorpheApp/MicroG-RE), or **Add original microG support for WYN**
 with system [microG](https://github.com/microg/GmsCore/wiki/Prerequisites) on a ROM that supports
