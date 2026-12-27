@@ -1,3 +1,17 @@
+## [1.20.0-dev.1](https://github.com/ShindouAris/morphe-patches/compare/v1.19.0...v1.20.0-dev.1) (2026-12-27)
+
+### ✨ New Features
+
+* **Google Maps:** add Clean navigation map patch with 4-corner button positioning ([90d874e](https://github.com/ShindouAris/morphe-patches/commit/90d874e792ca1c54ab35905520ef81543a229dcd))
+
+### 🔧 Improvements
+
+* **Google Maps:** speed up Turn Preview V2 tile loading ([a0c87a0](https://github.com/ShindouAris/morphe-patches/commit/a0c87a0155aca6b28310ca242ce841ad55dc8d80))
+
+### 🐛 Bug Fixes
+
+* **Google Maps:** fix Turn Preview V1/V2 geometry, U-turn, roundabout, and transition edge cases ([3f9ba21](https://github.com/ShindouAris/morphe-patches/commit/3f9ba21f7f22c10e5d3be1bcab004c615914643e))
+
 ## [1.19.0](https://github.com/ShindouAris/morphe-patches/compare/v1.18.0...v1.19.0) (2026-12-21)
 
 ### ✨ New Features

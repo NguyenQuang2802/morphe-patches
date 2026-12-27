@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.19.0** (`main`) · **42 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.20.0-dev.1** (`dev`) · **43 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -22,6 +22,7 @@
 | **Bypass Play Services checks** | Makes Maps' bundled Play services signature and availability checks always pass, so it runs re-signed and with Play services disabled or absent, and lets it load tiles, search and routing by sending Google's own package and certificate in the identity headers the Maps backend checks. Where Play services rejects the re-signed app, Maps degrades instead of crashing. Also skips Google's "isn't Play Protect certified" page, and with no Play services at all uses Android's own Cronet so the map still loads. |
 | **Change app name** | Sets the launcher and in-app app name.<br><sub>Options: App name</sub> |
 | **Change package name** | Installs alongside stock Google Maps under its own package name. On by default, because stock Maps comes built into most phones and cannot be replaced by a patched copy.<br><sub>Options: Package name, Update Ungoogled Maps with microG-RE</sub> |
+| **Clean navigation map** | Adds a Customization &gt; UI toggle (off by default) that places a one-tap button (configurable to any corner, bottom right by default) to hide place icons/names and surrounding street names during active turn-by-turn navigation while keeping the current street pill, upcoming turn road name, route, traffic, and Maps' default saved places. Automatically restores full labels when navigation ends. |
 | **Customization screen** | Adds a Customization row under Settings on the account sheet and at the top of Settings, with switches for the patches here that can be turned back off inside the app. |
 | **Debug log export** | Adds a row in Customization to save the last five minutes of Maps logs as a ZIP file. |
 | **Follow playing media** | Navigation's media controls show what any app is playing (needs notification access). |
