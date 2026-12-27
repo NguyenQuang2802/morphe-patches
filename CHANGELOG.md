@@ -1,3 +1,14 @@
+## [1.20.0-dev.3](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.2...v1.20.0-dev.3) (2026-12-27)
+
+### ✨ New Features
+
+* **waze:** merge familiar and headless alert audio from PR [#10](https://github.com/ShindouAris/morphe-patches/issues/10) ([48557a6](https://github.com/ShindouAris/morphe-patches/commit/48557a67acff15ca58ec28d967587cc4734b6d3f))
+* **waze:** restore audio for familiar permanent hazards ([e5544df](https://github.com/ShindouAris/morphe-patches/commit/e5544df54f9f48cbd054572288f48754c4047450))
+
+### 🐛 Bug Fixes
+
+* **waze:** trigger native alert audio in headless background mode ([cae2377](https://github.com/ShindouAris/morphe-patches/commit/cae23778faa940b3028417ce07272bb0b79ebdbb))
+
 ## [1.20.0-dev.2](https://github.com/ShindouAris/morphe-patches/compare/v1.20.0-dev.1...v1.20.0-dev.2) (2026-12-27)
 
 ### ✨ New Features
