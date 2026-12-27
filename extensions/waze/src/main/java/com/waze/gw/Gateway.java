@@ -3205,6 +3205,7 @@ public final class Gateway {
      *  for the same route. If this Waze build supplies no UUID, clearing is the safe fallback. */
     public static void onNavRoute(Object route) {
         if (!modEnabled()) return;
+        EspRoute.onRoute(route);
         captureGoogleMapsDestination(route);
         refreshGoogleMapsButton();
         try {
@@ -3309,6 +3310,7 @@ public final class Gateway {
     /** Hook: onRoutingDestinationClear(). */
     public static void onNavRouteCleared() {
         if (!modEnabled()) return;
+        EspRoute.onCleared();
         hudNavigating = false;
         clearGoogleMapsDestination();
         refreshGoogleMapsButton();
@@ -3722,6 +3724,7 @@ public final class Gateway {
         }
         try {
             if (pos == null) return;
+            EspRoute.onMatched(pos);
             lastWazeLocationElapsed = SystemClock.elapsedRealtime();
             // The native navigation core maintains a current map-matched segment even without an
             // active route. Read its real server/WME id before consuming the public matcher proto,

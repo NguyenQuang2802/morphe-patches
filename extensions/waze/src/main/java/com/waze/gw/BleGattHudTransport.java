@@ -38,14 +38,14 @@ final class BleGattHudTransport implements HudTransport {
     private final HudDeviceRepository devices;
     private final HudGattProfile profile;
     private final HudProtocolFamily deviceFamily;
-    private volatile BluetoothGatt gatt;
+    volatile BluetoothGatt gatt;                 // package-private: EspRoute shares the link
     private volatile BluetoothGattCharacteristic tx;
-    private volatile boolean connected;
+    volatile boolean connected;
     private volatile boolean stopping;
     private volatile boolean linkLost;
-    private volatile int mtu = 23;
+    volatile int mtu = 23;
     private HudTransportListener listener;
-    private final Object writeLock = new Object();
+    final Object writeLock = new Object();
     private volatile CountDownLatch connectedLatch;
     private volatile CountDownLatch servicesLatch;
     private volatile CountDownLatch descriptorLatch;
@@ -198,6 +198,7 @@ final class BleGattHudTransport implements HudTransport {
 
     @Override public void sendFrame(byte[] frame) throws IOException {
         if (frame == null) throw new IOException("null frame");
+        if (deviceFamily == HudProtocolFamily.HLP1) EspRoute.onFrame(this);
         synchronized (writeLock) {
             BluetoothGatt current = gatt;
             BluetoothGattCharacteristic characteristic = tx;
@@ -298,6 +299,7 @@ final class BleGattHudTransport implements HudTransport {
 
         @Override public void onDescriptorWrite(BluetoothGatt value, BluetoothGattDescriptor descriptor,
                                                   int status) {
+            if (value == gatt) EspRoute.onDescriptor(descriptor, status);
             if (value != gatt || stopping || linkLost || descriptor == null
                     || !profile.cccd.equals(descriptor.getUuid())) return;
             Log.i(TAG, "descriptor status=" + status + " uuid="
@@ -310,6 +312,7 @@ final class BleGattHudTransport implements HudTransport {
         @Override public void onCharacteristicWrite(BluetoothGatt value,
                                                        BluetoothGattCharacteristic characteristic,
                                                        int status) {
+            if (value == gatt) EspRoute.onWritten(characteristic, status);
             if (value != gatt || stopping || linkLost || characteristic == null
                     || !profile.write.equals(characteristic.getUuid())) return;
             lastWriteStatus = status;
@@ -328,6 +331,7 @@ final class BleGattHudTransport implements HudTransport {
         @Override public void onCharacteristicChanged(BluetoothGatt value,
                                                         BluetoothGattCharacteristic characteristic) {
             if (value != gatt || stopping || linkLost) return;
+            EspRoute.onNotify(characteristic, null);
             if (characteristic != null && profile.notify.equals(characteristic.getUuid())) {
                 byte[] bytes = characteristic.getValue();
                 Log.d(TAG, "rx bytes=" + (bytes == null ? 0 : bytes.length));
@@ -339,6 +343,7 @@ final class BleGattHudTransport implements HudTransport {
         @Override public void onCharacteristicChanged(BluetoothGatt value,
                                                         BluetoothGattCharacteristic characteristic,
                                                         byte[] bytes) {
+            if (value == gatt && !stopping && !linkLost) EspRoute.onNotify(characteristic, bytes);
             if (value != gatt || stopping || linkLost || characteristic == null
                     || !profile.notify.equals(characteristic.getUuid())) return;
             Log.d(TAG, "rx bytes=" + (bytes == null ? 0 : bytes.length));

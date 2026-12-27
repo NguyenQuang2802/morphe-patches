@@ -71,6 +71,16 @@ Two optional patches let you sign in with Google without Google Play services:
 The screenshots were taken with the app in Vietnamese; the Mod settings also come in English, Japanese
 and Brazilian Portuguese.
 
+### Route line on an ESP32 bike display (added in this fork)
+
+While navigating, the Waze Mod also sends the route line, the surrounding roads and the matched position to an
+ESP32 display over the HUD link's Bluetooth connection. The roads come from Waze's own map data; nothing extra is
+downloaded. The data goes to GATT characteristic `8a7e0004-4d6e-4c48-9a9d-484c504c0001`, and only when the display
+offers it with both write-without-response and notify, so other HLP/1 displays are not affected.
+
+Code: `EspRoute.java` (link and timing), `EspScene.java` (packets) and `EspRoads.java` (roads) in
+`extensions/waze/src/main/java/com/waze/gw`. Tested with Waze 5.27.90.900 on Android 10.
+
 ## Patches list
 
 <!-- PATCHES_START -->
